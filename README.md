@@ -1,4 +1,4 @@
-# 5T 3D TGAS-MRF Standalone Reconstruction Suite (`tgas_mrf_5t`)
+# High-fidelity and rapid sub-millimeter whole-brain 3D MR fingerprinting at 5 T
 
 Standalone, zero-dependency **Windows x86_64** executable suite for 5T 3D Tiny Golden-Angle Shuffling Magnetic Resonance Fingerprinting (**TGAS-MRF**) reconstruction and quantitative $T_1 / T_2 / \text{PD}$ mapping.
 
