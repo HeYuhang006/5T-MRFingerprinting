@@ -2,44 +2,47 @@
 
 Standalone, zero-dependency **Windows x86_64** executable suite for 5T 3D Tiny Golden-Angle Shuffling Magnetic Resonance Fingerprinting (**TGAS-MRF**) reconstruction and quantitative $T_1 / T_2 / \text{PD}$ mapping.
 
-> **Binary Distribution**: Pre-compiled native executable packages are distributed under **[Releases](https://github.com/HeYuhang006/TGAS_MRF_5T/releases)** (no Python, Conda, CUDA Toolkit, FSL, or `dcm2niix` required on the target workstation).
+> **Binary Distribution & License Notice**: Pre-compiled native Windows executables are distributed under **[Releases](https://github.com/HeYuhang006/TGAS_MRF_5T/releases)** (no Python, Conda, CUDA Toolkit, FSL, or `dcm2niix` required). Running reconstruction or DICOM conversion requires a signed **`license.lic`** file.
 
 ---
 
-## Download (v2.1.0)
+## 1. Download & Obtain a License / 下载与获取授权
 
-Go to **[Releases → v2.1.0](https://github.com/HeYuhang006/TGAS_MRF_5T/releases/tag/v2.1.0)** and download:
-
-- `tgas_mrf_5t_windows_x86_64.zip` (`1,320.9 MB`)
-- `tgas_mrf_5t_windows_x86_64.zip.sha256`
-
-Verify checksum (PowerShell):
-```powershell
-Get-FileHash .\tgas_mrf_5t_windows_x86_64.zip -Algorithm SHA256
-# Expected: 6322b5e76cc1e45f9d50396229d0257ccc4f1f470d4c67c4908a5002214ad3ff
-```
+1. **Download the Windows package** from **[Releases → v2.2.0](https://github.com/HeYuhang006/TGAS_MRF_5T/releases/tag/v2.2.0)**:
+   - `tgas_mrf_5t_windows_x86_64.zip` (`1,320.9 MB`)
+   - Extract to any folder (both ASCII and Chinese/Unicode paths are supported).
+2. **Get your workstation's Machine ID**:
+   ```powershell
+   cd tgas_mrf_5t_win64
+   .\tgas_mrf_5t.exe machine-id
+   ```
+3. **Request a License via Email / 邮件申请授权**：
+   Send an email to **[he-yh26@mails.tsinghua.edu.cn](mailto:he-yh26@mails.tsinghua.edu.cn)** with:
+   - Your **Name & Institution**（姓名与单位）
+   - The **Machine ID** printed by `.\tgas_mrf_5t.exe machine-id`（上述命令显示的硬件指纹）
+   - Intended research purpose（科研用途简述）
+4. **Activate**:
+   Place the signed **`license.lic`** file you receive right next to `tgas_mrf_5t.exe` (or pass `--license <path>` / set environment variable `TGAS_MRF_LICENSE`), then verify:
+   ```powershell
+   .\tgas_mrf_5t.exe license-info
+   .\tgas_mrf_5t.exe self-test
+   ```
 
 ---
 
-## System Requirements
+## 2. System Requirements
 
-- **OS**: Windows 10 / Windows 11 (x86_64) — supports both ASCII and Chinese/Unicode folder paths.
+- **OS**: Windows 10 / Windows 11 (x86_64)
 - **GPU**: NVIDIA GPU with compute capability **SM 75 / 80 / 86 / 89 / 90 / 120**
   *(RTX 2080 Ti / T4, A100, RTX 3090 / A5000, RTX 4090, H100, RTX 5090)*
-- **Driver**: NVIDIA Display Driver **≥ 560** (CUDA 12.6+ runtime compatible).
-- **Dependencies**: **None** (all CUDA 12.6 runtime libraries, multi-arch GPU kernels, native 3D phase unwrapping, and UIH JPEG-Lossless DICOM decoders are bundled).
+- **Driver**: NVIDIA Display Driver **≥ 560** (CUDA 12.6+ runtime compatible)
+- **Dependencies**: **None** (CUDA 12.6 runtime libraries, multi-arch GPU kernels, native 3D phase unwrapping, and UIH JPEG-Lossless DICOM decoders are all bundled)
 
 ---
 
-## Quick Start
+## 3. Quick Start
 
-### 1. Self-Test (Verify GPU & Bundled Kernels)
-```powershell
-cd tgas_mrf_5t_win64
-.\tgas_mrf_5t.exe self-test
-```
-
-### 2. One-Command End-to-End Reconstruction (`run`)
+### One-Command End-to-End Reconstruction (`run`)
 Provide scanner raw data (`--raw`), GIRF/Skope trajectory (`--traj`), UIH B0/B1/GRE DICOMs or NIfTIs (`--fields-dir`), and sequence/protocol files:
 
 ```powershell
@@ -55,7 +58,7 @@ Provide scanner raw data (`--raw`), GIRF/Skope trajectory (`--traj`), UIH B0/B1/
 
 > **Tip**: Keep `--protocol-dir` pointing to a shared folder for the same Pulseq protocol so sequence events, subspace basis, and the `76×76` parabolic EPG dictionary are built once and reused across subjects (subsequent runs do not need `--seq` / `--encoding`).
 
-### 3. Standalone UIH 5T DICOM Converter (`convert-dicom`)
+### Standalone UIH 5T DICOM Converter (`convert-dicom`)
 Convert United Imaging 5T B0/B1/GRE DICOM folders (including JPEG Lossless Process 14) into NIfTI volumes and `FIELD_NATIVE_QC.json`:
 
 ```powershell
@@ -66,7 +69,7 @@ Convert United Imaging 5T B0/B1/GRE DICOM folders (including JPEG Lossless Proce
 
 ---
 
-## Supported Input Formats
+## 4. Supported Input Formats
 
 | Option | Supported Formats | Automatic Handling |
 |---|---|---|
@@ -76,7 +79,7 @@ Convert United Imaging 5T B0/B1/GRE DICOM folders (including JPEG Lossless Proce
 
 ---
 
-## Default 5T Pipeline Settings & Outputs
+## 5. Default 5T Pipeline Settings & Outputs
 
 - **Reconstruction**: `--method fista-llr` (`--iters 16`, `--strength 0.8`; alternatives: `pcg-ts`, `admm-llr`), `--coils 12`, `--rank 5`, `--segments 16`, `--max-abs-hz 350`
 - **Matching & Calibration**: `76×76` continuous log-parabolic GPU EPG dictionary, `--b1-scale 1.28`, `--b1-smooth-mm 5.0`, outer-$k_z$ taper enabled
@@ -86,3 +89,9 @@ Convert United Imaging 5T B0/B1/GRE DICOM folders (including JPEG Lossless Proce
   - `PIPELINE_SUMMARY.json`
 
 Run `.\tgas_mrf_5t.exe --help` or `.\tgas_mrf_5t.exe run --help` for all options.
+
+---
+
+## Contact
+
+For license requests or academic collaboration, please contact **Yuhang He** at **[he-yh26@mails.tsinghua.edu.cn](mailto:he-yh26@mails.tsinghua.edu.cn)**.
