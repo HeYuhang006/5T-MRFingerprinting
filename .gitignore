@@ -1,0 +1,11 @@
+*.zip
+*.tar.gz
+*.exe
+*.dll
+*.pyd
+*.npy
+*.npz
+*.nii*
+*.raw*
+*.h5
+
